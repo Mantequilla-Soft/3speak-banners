@@ -1,0 +1,25 @@
+[Unit]
+Description=3Speak creator banners (auto-updating pill PNGs, banner subdomain)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=prodops
+WorkingDirectory=/mnt/HC_Volume_103240961/prodops/services/3speak-banners
+ExecStart=/mnt/HC_Volume_103240961/prodops/.nvm/versions/node/v22.22.3/bin/node server.js
+# Non-secret config lives here; .env only carries MONGODB_URI.
+# Environment= is applied before dotenv runs, and dotenv never overrides, so these win.
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=4046
+Environment=BANNER_ENROLL_SINCE=2026-10-18T00:00:00Z
+Environment=BANNER_EXTRA_USERS=tibfox
+Environment=BANNER_POLL_MS=300000
+Restart=always
+RestartSec=5
+MemoryMax=400M
+Nice=5
+
+[Install]
+WantedBy=multi-user.target
