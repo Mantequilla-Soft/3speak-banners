@@ -50,7 +50,7 @@ Needs Node 22 and `ffmpeg` on the PATH (it crops avatars to a square).
 
 ```bash
 npm install
-echo 'MONGODB_URI=mongodb://...' > .env   # read-only use; DATABASE_NAME defaults to threespeak
+cp .env.example .env   # set MONGODB_URI (read-only use)
 chmod 600 .env
 ```
 
