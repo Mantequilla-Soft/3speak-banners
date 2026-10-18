@@ -3,6 +3,8 @@
 Auto-updating creator banners for 3Speak: one transparent pill-shaped PNG per
 creator, served at `https://3speak.tv/banners/<account>.png`.
 
+![Example banner for @tibfox](docs/example-banner-tibfox.png)
+
 Each banner shows the avatar, `@account`, the profile bio (cut at 100
 characters), the last upload date, followers, reputation, video and shorts
 counts, and the 3Speak logo. Long-form video posts made on 3Speak end with the
